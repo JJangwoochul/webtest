@@ -25,6 +25,35 @@
         $("#mainListDiv").fadeIn();
       });
     </script>
+    <!-- footer부분 버튼 기능 (클릭시 새로고침 방지,입력값 가져옴)-->
+    <script>
+      const form = document.getElementById("testDBform");
+      const list = document.getElementById("list");
+    
+      form.addEventListener("submit", function(e) {
+        e.preventDefault(); // 페이지 새로고침 방지
+    
+        // 입력값 가져오기
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const title = document.getElementById("title").value;
+        const content = document.getElementById("content").value;
+    
+        // 리스트에 추가
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <strong>${title}</strong><br>
+          작성자: ${name} (${email})<br>
+          내용: ${content}
+          <hr>
+        `;
+    
+        list.appendChild(li);
+    
+        // 입력 초기화
+        form.reset();
+      });
+    </script>
     <style>
       @import url("https://fonts.googleapis.com/css?family=Quicksand:400,500,700");
       html,
@@ -395,6 +424,23 @@
       }
       .infotext {
         text-align: center;
+      }
+      .foot {
+        width: 100%;
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 30px;
+      }
+      .foot input , .foot textarea {
+        width: 100%;
+        padding: 10px;
+        font-size: 24px;
+        margin-top: 5px;
+      }
+      .foot button {
+        width: 100%;
+        height: 50px;
+        font-size: large;
       }
     </style>
   </head>
@@ -773,5 +819,28 @@
         </div>
       </section>
     </header>
+    <footer class="foot">
+      <h1>문의하기</h1>
+    <form id="testDBform" class="container">
+      <label><h3>이름:</h3></label><br>
+      <input type="text" id="name" required><br><br>
+
+      <label><h3>이메일:</h3></label><br>
+      <input type="email" id="email" required><br><br>
+
+      <label><h3>제목:</h3></label><br>
+      <input type="text" id="title" required><br><br>
+
+      <label><h3>내용:</h3></label><br>
+      <textarea id="content" rows="5" required></textarea><br><br>
+
+      <button type="submit">등록</button>
+    </form>
+
+  <hr>
+
+      <h2>문의 목록</h2>
+        <ul id="list"></ul>
+    </footer>
   </body>
 </html>
